@@ -1,7 +1,7 @@
 {
-  "name": "ورد — Ward",
-  "short_name": "ورد",
-  "description": "Ward (ورد): plan Quran memorization and revision, recite on real Madinah mushaf pages, and track weak ayat. Works fully offline.",
+  "name": "وردك — Wardak",
+  "short_name": "وردك",
+  "description": "Wardak (وردك): plan Quran memorization and revision, recite on real Madinah mushaf pages, and track weak ayat. Works fully offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

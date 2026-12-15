@@ -1,6 +1,6 @@
-# ورد (Ward): installable offline hifz planner (v25)
+# وردك (Wardak): installable offline hifz planner (v26)
 
-Ward, formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
+Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
 Upload this folder to any HTTPS static host (GitHub Pages, Netlify or Cloudflare Pages), open it on your phone, then choose **Add to Home Screen**. After the first visit everything runs in the browser, with no servers, accounts or API calls: the app, all 604 mushaf pages, fonts, similar-verse lookup and your data. The only network use is optional. **Listen** streams an ayah from everyayah.com when you haven't added audio for it (inside claude.ai it opens the site instead), and "Save audio for offline" downloads the built-in recitation if you host it.
 
@@ -36,6 +36,17 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v26
+- **Startup fix:** saved data with confidence tags or a pace no longer crashes on load (`clean()` used `isDate` before declaring it). A fresh install now starts with every setting filled in.
+- **Encoding:** `<meta http-equiv="Content-Type" content="text/html; charset=utf-8">` is the first tag in `<head>`. The service worker adds `; charset=utf-8` to every HTML, JS, CSS, JSON and manifest response, so a host that sends no charset can't garble the Arabic. All files are UTF-8 without a BOM.
+- **Missing files:** only `index.html` and the manifest are required to install. If `mushaf.json` or `hafs.ttf` is missing or slow, the app still installs and says so: a banner with "Try again" on the Mushaf tab, a slow-loading note in the reader, and a note when the Quran font falls back to Amiri Quran.
+- **Typography:** Quranic text, surah names, page heads, frames, badges and previews all use `"KFGQPC Hafs","Amiri Quran",serif` with ligatures and contextual forms on.
+- **Quick setup:** with nothing marked, Today shows three steps: where you are memorizing (and the direction), which juz you know (tap for Revised or Newly memorized), then "Generate my daily plan". It can be rerun from Me.
+- **Mushaf tab:** By Juz | By Surah | Bookmarks & weak ayat. Juz are collapsed except your current one, and each shows a summary and a progress bar. Search and filters open the juz that match.
+- **Audio:** one mini player above the nav bar with previous/next ayah, play/pause, speed (0.75×, 1×, 1.25×) and repeat (×1, ×3, ×5, ∞). It keeps playing when the reader closes. A failed or stalled (12 s) stream offers Try again, another reciter, or the ayah on everyayah.com. iOS is unlocked with a silent clip played during the tap, and streaming is no longer blocked inside claude.ai.
+- **Self-test:** "Test me" in the mushaf hides the page from the current ayah. "Word by word" reveals one word per tap, beside the existing blur and first-word hint. Pages can be bookmarked (☆).
+- New saved fields: `settings.speed`, `settings.reveal`, `settings.onboarded`, `bookmarks`. No existing localStorage, IndexedDB or cache key changed.
 
 ## Performance notes (v25)
 - **Startup:** the shell and Today's session render first. `mushaf.json` is read when the phone is idle, then the search index (normalized words for every ayah) is built in small idle slices and reused by similar verses, twins and diffs.
